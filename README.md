@@ -32,6 +32,8 @@ scRNAseq-system-immunology-demo-2026104274/
 ├── README.md
 ├── .gitignore
 ├── .github/
+│   ├── scripts/
+│   │   └── validate_repo.R
 │   └── workflows/
 │       └── validate-r-syntax.yml
 ├── scripts/
@@ -105,6 +107,7 @@ figures/figure1/QC_violin_before_filtering.pdf
 figures/figure1/UMAP_clusters.pdf
 figures/figure1/marker_dotplot.pdf
 figures/figure1/featureplot_marker_genes.pdf
+docs/session_info.txt
 ```
 
 The output directories are created automatically by the scripts. The `.rds`
@@ -123,6 +126,20 @@ This repository follows a simple, reviewable workflow:
 
 See [docs/github_workflow.md](docs/github_workflow.md) for the detailed
 branching, commit, pull request and release checklist.
+
+## Revision 1 improvements
+
+The `revision_1` branch was created to address issue #1 and was merged into
+`main` through a pull request. It added:
+
+- A configurable `mt_pattern` variable for human (`^MT-`) or mouse (`^mt-`)
+  mitochondrial gene names.
+- A fixed random seed in both scripts.
+- Cell-count messages before and after quality-control filtering.
+- Automatic saving of the R session information to
+  `docs/session_info.txt`.
+- Repository validation in GitHub Actions, including required-file checks and
+  R syntax parsing.
 
 ## Notes
 

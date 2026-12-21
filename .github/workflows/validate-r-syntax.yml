@@ -22,6 +22,5 @@ jobs:
           r-version: "release"
           use-public-rspm: true
 
-      - name: Parse R scripts
-        run: |
-          Rscript -e 'files <- list.files("scripts", pattern = "[.]R$", full.names = TRUE); stopifnot(length(files) == 2); for (f in files) { parse(f); cat("R syntax OK:", f, "\n") }'
+      - name: Validate repository and parse R scripts
+        run: Rscript .github/scripts/validate_repo.R

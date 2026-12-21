@@ -46,6 +46,8 @@ if (!file.exists(input_file)) {
 
 seu <- readRDS(input_file)
 
+message("Cells before filtering: ", ncol(seu))
+
 # 2. QC visualization before filtering
 pdf(
   file = file.path(figure_dir, "QC_violin_before_filtering.pdf"),
@@ -72,6 +74,8 @@ seu <- subset(
     nFeature_RNA < 6000 &
     percent.mt < 15
 )
+
+message("Cells after filtering: ", ncol(seu))
 
 # 4. Normalize data
 seu <- NormalizeData(seu)
@@ -190,4 +194,10 @@ saveRDS(
   file = file.path(output_dir, "02_processed_seurat_object.rds")
 )
 
+# 16. Record the R session for reproducibility
+session_file <- file.path("docs", "session_info.txt")
+dir.create(dirname(session_file), recursive = TRUE, showWarnings = FALSE)
+capture.output(sessionInfo(), file = session_file)
+
 message("Analysis finished. Outputs were written to results/ and figures/.")
+message("Session information saved to: ", session_file)

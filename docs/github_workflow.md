@@ -75,9 +75,10 @@ version.
 ## 6. Automation
 
 `.github/workflows/validate-r-syntax.yml` runs on pushes and pull requests. It
-downloads R and parses each R script in `scripts/` to catch syntax errors
-before merging. The workflow checks syntax only; it does not download the
-input data or install Seurat.
+downloads R and runs `.github/scripts/validate_repo.R`, which checks required
+files and parses each R script in `scripts/` to catch syntax errors before
+merging. The workflow checks syntax only; it does not download the input data
+or install Seurat.
 
 ## 7. Repository hygiene
 
