@@ -54,10 +54,18 @@ nFeature_RNA < 6000
 percent.mt < 15
 ```
 
-The mitochondrial pattern is set in `scripts/01_create_seurat_object.R`:
+The mitochondrial pattern is configured once at the top of
+`scripts/01_create_seurat_object.R`:
 
 ```r
-seu[["percent.mt"]] <- PercentageFeatureSet(seu, pattern = "^MT-")
+# Human data usually use "^MT-"; mouse data usually use "^mt-".
+mt_pattern <- "^MT-"
+```
+
+It is then passed to `PercentageFeatureSet()`:
+
+```r
+seu[["percent.mt"]] <- PercentageFeatureSet(seu, pattern = mt_pattern)
 ```
 
 ## Dimensional reduction and clustering parameters
@@ -87,6 +95,7 @@ figures/figure1/QC_violin_before_filtering.pdf
 figures/figure1/UMAP_clusters.pdf
 figures/figure1/marker_dotplot.pdf
 figures/figure1/featureplot_marker_genes.pdf
+docs/session_info.txt
 ```
 
 ## Notes
@@ -98,8 +107,9 @@ For human data, mitochondrial genes usually start with `MT-`.
 
 For mouse data, mitochondrial genes usually start with `mt-`.
 
-A fixed random seed (`123`) is used before clustering and UMAP to make the
-demo more reproducible.
+A fixed random seed (`123`) is used in both scripts to make the demo more
+reproducible. Script 02 writes the R session information to
+`docs/session_info.txt` so package versions can be checked later.
 
 ## Version control notes
 

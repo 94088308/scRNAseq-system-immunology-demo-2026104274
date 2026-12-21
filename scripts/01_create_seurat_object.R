@@ -17,6 +17,12 @@ suppressPackageStartupMessages({
   library(dplyr)
 })
 
+set.seed(123)
+
+# Mitochondrial gene pattern:
+# Human data usually use "^MT-"; mouse data usually use "^mt-".
+mt_pattern <- "^MT-"
+
 # 1. Set input and output paths
 data_dir <- "data/raw/filtered_feature_bc_matrix"
 output_dir <- "results/objects"
@@ -48,11 +54,14 @@ seu <- CreateSeuratObject(
 )
 
 # 4. Calculate mitochondrial gene percentage
-# Human data usually use pattern = "^MT-"
-# Mouse data usually use pattern = "^mt-"
 seu[["percent.mt"]] <- PercentageFeatureSet(
   seu,
-  pattern = "^MT-"
+  pattern = mt_pattern
+)
+
+message(
+  "Created Seurat object with ", ncol(seu), " cells and ",
+  nrow(seu), " features."
 )
 
 # 5. Save raw Seurat object
